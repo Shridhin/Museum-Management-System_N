@@ -1,0 +1,57 @@
+﻿@model IEnumerable<Museum_Management_System.Models.Artwork>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+
+<div class="container mt-5">
+
+    <h2>Artwork Management</h2>
+
+    @if (Context.Session.GetString("Role") == "admin")
+    {
+        <a href="/Artwork/Create" class="btn btn-primary">Add Artwork</a>
+    }
+
+
+<!-- href="/Artwork/Create" class="btn btn-primary">Add Artwork</a>-->
+        
+    
+
+    <table class="table table-bordered">
+
+        <tr>
+            <th>Title</th>
+            <th>Year</th>
+            <th>Artist</th>
+            <th>Gallery</th>
+            <th>Image</th>
+             <th>Actions</th> 
+        </tr>
+
+        @foreach (var artwork in Model)
+        {
+            <tr>
+                <td>@artwork.Title</td>
+                <td>@artwork.Year</td>
+                <td>@(artwork.Artist?.Name ?? "No Artist")</td>
+                <td>@(artwork.Gallery?.Name ?? "No Gallery")</td>
+
+                <td>
+                    @if (!string.IsNullOrEmpty(artwork.ImagePath))
+                    {
+                        <img src="@artwork.ImagePath" width="80" height="60" />
+                    }
+                </td>
+
+               <td>
+                    @if (Context.Session.GetString("Role") == "admin")
+                    {
+                        <a asp-action="Edit" asp-route-id="@artwork.ArtworkId" class="btn btn-warning">Edit</a>
+
+                        <a asp-action="Delete" asp-route-id="@artwork.ArtworkId" class="btn btn-danger">Delete</a>
+                    }
+                </td>
+            </tr>
+        }
+
+    </table>
+
+</div>

@@ -1,0 +1,49 @@
+﻿@model Museum_Management_System.Models.Artwork
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+
+<div class="container-fluid p-4">
+
+    <h3>Add New Artwork</h3>
+
+    <form method="post" action="/Artwork/Create" enctype="multipart/form-data">
+
+        <input name="Title" class="form-control mb-2" placeholder="Title" />
+
+        <input name="Year" type="number" class="form-control mb-2" placeholder="Year" />
+
+        <textarea name="Description" class="form-control mb-2"></textarea>
+
+        <!-- ARTIST (OPTIONAL) -->
+        <div class="mb-2">
+            <label>Artist (Optional)</label>
+            <select name="ArtistId" class="form-control">
+                <option value="">-- Select Artist --</option>
+
+                @foreach (var a in ViewBag.Artists)
+                {
+                    <option value="@a.ArtistId">@a.Name</option>
+                }
+            </select>
+        </div>
+
+        <!-- GALLERY (OPTIONAL) -->
+        <div class="mb-2">
+            <label>Gallery (Optional)</label>
+            <select name="GalleryId" class="form-control">
+                <option value="">-- Select Gallery --</option>
+
+                @foreach (var g in ViewBag.Galleries)
+                {
+                    <option value="@g.GalleryId">@g.Name</option>
+                }
+            </select>
+        </div>
+
+        <input type="file" name="ImageFile" class="form-control mb-2" />
+
+        <button type="submit" class="btn btn-success">Save</button>
+
+    </form>
+
+</div>

@@ -1,0 +1,97 @@
+﻿<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+
+<div class="d-flex">
+
+    <div class="bg-primary text-white p-3" style="width:250px; height:100vh;">
+
+        <h4>MUSEUM</h4>
+
+        <ul class="nav flex-column mt-4">
+
+            <li class="nav-item mb-3">
+                <a class="nav-link text-white" href="#">Dashboard</a>
+            </li>
+
+            <li class="nav-item mb-3">
+                <a class="nav-link text-white" href="/Artwork/Index">Artworks</a>
+            </li>
+
+            <li class="nav-item mb-3">
+                <a class="nav-link text-white" href="/Artist/Index">Artists</a>
+            </li>
+
+            <li class="nav-item mb-3">
+                <a class="nav-link text-white" href="/Gallery/Index">Galleries</a>
+            </li>
+
+            <li class="nav-item mb-3">
+                <a href="/User/Index" class="nav-link text-white">Users</a>
+            </li>
+
+        </ul>
+    </div>
+
+    <div class="container-fluid p-4">
+
+        <div class="d-flex justify-content-between">
+            <h3>Admin Dashboard Overview </h3>
+            <a href="/Auth/Logout" class="btn btn-danger">Logout</a>
+        </div>
+
+        <div class="row mt-4">
+
+            <div class="col-md-3">
+                <div class="card bg-light p-3">
+                    <h5>Artworks</h5>
+                    <h2>25</h2>
+                </div>
+            </div>
+
+            <div class="col-md-3">
+                <div class="card bg-light p-3">
+                    <h5>Artists</h5>
+                    <h2>12</h2>
+                </div>
+            </div>
+
+            <div class="col-md-3">
+                <div class="card bg-light p-3">
+                    <h5>Galleries</h5>
+                    <h2>8</h2>
+                </div>
+            </div>
+
+            <div class="col-md-3">
+                <div class="card bg-light p-3">
+                    <h5>Users</h5>
+                    <h2>5</h2>
+                </div>
+            </div>
+
+        </div>
+
+        <table class="table table-bordered mt-5">
+
+            <tr>
+                <th>Title</th>
+                <th>Artist</th>
+                <th>Gallery</th>
+                <th>Year</th>
+                <!--  <th>Actions</th> -->
+            </tr>
+
+            <tr>
+                <td>Starry Night</td>
+                <td>Vincent van Gogh</td>
+                <td>Modern Art Gallery</td>
+                <td>1889</td>
+                <!--  <td>
+                    <button class="btn btn-warning btn-sm">Edit</button>
+                    <button class="btn btn-danger btn-sm">Delete</button>
+                </td> -->
+            </tr>
+
+        </table>
+
+    </div>
+</div>

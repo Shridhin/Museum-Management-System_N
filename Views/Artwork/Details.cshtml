@@ -1,0 +1,45 @@
+﻿@model Museum_Management_System.Models.Artwork
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+
+<div class="container mt-5">
+
+    <div class="row">
+
+        <div class="col-md-6">
+
+            <img src="/images/art1.jpg"
+                 class="img-fluid border" />
+
+        </div>
+
+        <div class="col-md-6">
+
+            <h2>@Model.Title</h2>
+
+            <p><strong>Artist:</strong> Vincent van Gogh</p>
+
+            <p><strong>Year:</strong> @Model.Year</p>
+
+            <p><strong>Gallery:</strong> Modern Art Gallery</p>
+
+            <p>
+                The Starry Night is one of the most recognized
+                paintings by Vincent van Gogh.
+            </p>
+
+            <a asp-action="Export"
+               asp-route-id="@Model.ArtworkId"
+               class="btn btn-success">
+                Export JSON
+            </a>
+
+            <a href="/Artwork/Index"
+               class="btn btn-primary">
+                Back to List
+            </a>
+
+        </div>
+
+    </div>
+
+</div>

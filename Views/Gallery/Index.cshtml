@@ -1,0 +1,56 @@
+﻿@model IEnumerable<Museum_Management_System.Models.Gallery>
+
+@{
+    ViewData["Title"] = "Galleries";
+}
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+
+<div class="container mt-5">
+
+    <h2 class="mb-4">Explore Museum Galleries</h2>
+
+    @if (Context.Session.GetString("Role") == "admin")
+    {
+        <a href="/Gallery/Create" class="btn btn-primary">Add Gallery</a>
+    }
+
+    <table class="table table-bordered">
+
+        <tr>
+            <th>Gallery Name</th>
+            <th>Location</th>
+            <th>Description</th>
+            <th>Image</th>
+            <th>Actions</th>
+        </tr>
+
+        @foreach (var gallery in Model)
+        {
+            <tr>
+                <td>@gallery.Name</td>
+                <td>@gallery.Location</td>
+                <td>@gallery.Description</td>
+                <td>
+                    @if (!string.IsNullOrEmpty(gallery.ImagePath))
+                    {
+                        <img src="@gallery.ImagePath" width="80" height="60" />
+                    }
+                </td>
+                <td>
+                    @if (Context.Session.GetString("Role") == "admin")
+                    {
+                        <a href="/Gallery/Edit/@gallery.GalleryId">Edit</a>
+                        <a href="/Gallery/Delete/@gallery.GalleryId">Delete</a>
+                    }
+                </td>
+            </tr>
+        }
+
+    </table>
+
+    <a href="/Home/UserDashboard" class="btn btn-primary">
+        Back
+    </a>
+
+</div>
